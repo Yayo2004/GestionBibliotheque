@@ -1,0 +1,25 @@
+# --- Secrets : ne jamais publier ---
+db.properties
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# --- Eclipse / NetBeans ---
+.classpath
+.project
+.settings/
+bin/
+nbproject/
+
+# --- Compilation / librairies ---
+*.class
+*.jar
+lib/
+
+# --- Systeme ---
+.DS_Store
+Thumbs.db
