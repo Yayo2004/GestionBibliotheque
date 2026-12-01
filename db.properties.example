@@ -1,6 +1,3 @@
-# Copie ce fichier en "db.properties" (meme dossier) puis mets TES valeurs.
-# "db.properties" est ignore par Git : ton mot de passe ne sera jamais publie.
-
 db.url=jdbc:mysql://localhost:3306/bibliotheque?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
 db.user=root
 db.password=ton_mot_de_passe_ici
