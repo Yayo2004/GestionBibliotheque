@@ -4,19 +4,36 @@ Application Java de gestion d'une bibliothèque (livres, magazines, DVD) avec **
 et persistance **MySQL via JDBC**. Projet réalisé dans le cadre du TP Java avancé
 (POO, interfaces, classes abstraites, DAO, exceptions, JDBC).
 
+## Table des matières
+
+1. [Fonctionnalités](#fonctionnalités)
+2. [Architecture](#architecture)
+3. [Technologies](#technologies)
+4. [Installation](#installation)
+5. [Utilisation](#utilisation)
+6. [Tests unitaires](#tests-unitaires-junit-5)
+7. [Structure du dépôt](#structure-du-dépôt)
+8. [Auteur](#auteur)
+
+---
+
 ## Fonctionnalités
 
 - **Documents** : ajout, suppression, liste, recherche par titre / auteur (réalisateur, éditeur) / genre
 - **Utilisateurs** : inscription avec validation (nom, prénom, e-mail valide et unique)
 - **Emprunts** : emprunt avec durée selon le type de document, retour, calcul automatique des pénalités de retard
-- Règles métier : un document déjà emprunté ne peut pas être ré-emprunté, limite de 3 emprunts simultanés par utilisateur
+- **Règles métier** : un document déjà emprunté ne peut pas être ré-emprunté, limite de 3 emprunts simultanés par utilisateur
+
+### Durées d'emprunt et pénalités
 
 | Type | Durée d'emprunt | Pénalité de retard |
 |---|---|---|
 | Livre | 21 jours | 0,5 DH / jour |
 | Magazine | 7 jours | 0,5 DH / jour |
 | DVD | 5 jours | 0,5 DH / jour |
-****
+
+---
+
 ## Architecture
 
 ```
@@ -24,6 +41,8 @@ ui (Swing)  ──►  service (logique métier)  ──►  dao (JDBC)  ──�
                           │
                        model (entités)
 ```
+
+### Packages
 
 | Package | Rôle |
 |---|---|
@@ -123,23 +142,31 @@ classDiagram
 Trois tables : `document` (table unique avec une colonne `type` : LIVRE / MAGAZINE / DVD),
 `utilisateur` et `emprunt` (clés étrangères vers les deux autres).
 
+---
+
 ## Technologies
 
 Java 17+ · Swing · JDBC · MySQL 8 · IntelliJ IDEA
 
+---
+
 ## Installation
 
 ### 1. Prérequis
+
 - JDK 17 ou plus
 - MySQL (Workbench, XAMPP ou WAMP)
 - [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/) (fichier `.jar`, option *Platform Independent*)
 
 ### 2. Base de données
+
 Dans MySQL Workbench, exécuter dans l'ordre :
+
 1. `sql/bibliotheque.sql` (création de la base et des tables)
 2. `sql/donnees_exemple.sql` (optionnel : données de démonstration)
 
 ### 3. Configuration de la connexion
+
 Copier `db.properties.example` en `db.properties` (à la racine du projet) et renseigner ses identifiants :
 
 ```properties
@@ -152,9 +179,12 @@ db.password=ton_mot_de_passe_ici
 > Les variables d'environnement `DB_URL`, `DB_USER` et `DB_PASSWORD` sont aussi acceptées.
 
 ### 4. Ouvrir dans IntelliJ IDEA
+
 1. **File ▸ Open** et choisir le dossier du projet.
 2. Clic droit sur `src` ▸ **Mark Directory as ▸ Sources Root**.
 3. **File ▸ Project Structure ▸ Libraries ▸ + ▸ Java** et ajouter `mysql-connector-j-x.x.x.jar`.
+
+---
 
 ## Utilisation
 
@@ -163,6 +193,8 @@ db.password=ton_mot_de_passe_ici
 | Vérifier la connexion | `util/DatabaseManager.java` |
 | Ouvrir l'application graphique | `ui/App.java` |
 | Exécuter le scénario de tests en console | `test/Main.java` |
+
+---
 
 ## Tests unitaires (JUnit 5)
 
@@ -177,6 +209,8 @@ db.password=ton_mot_de_passe_ici
 Pour les lancer : ajouter la bibliothèque JUnit 5 (`org.junit.jupiter:junit-jupiter`, via **Libraries ▸ + ▸ From Maven**
 ou **Alt+Entrée** sur `@Test`), puis clic droit sur le dossier `src/test` ▸ **Run 'All Tests'**.
 
+---
+
 ## Structure du dépôt
 
 ```
@@ -189,6 +223,8 @@ GestionBibliotheque/
 ├── db.properties.example
 └── README.md
 ```
+
+---
 
 ## Auteur
 
